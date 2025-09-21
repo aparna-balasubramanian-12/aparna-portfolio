@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects | Aparna Balasubramanian</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Aparna</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="portfolio-hub.html" class="active">Portfolio</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="projects-page page-with-nav">
+        <div class="page-header">
+            <h1>Featured Projects</h1>
+            <p>A showcase of my technical projects and innovations</p>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid">
+            <!-- Project Card 1 -->
+            <div class="project-card" onclick="openProjectModal('rppg')">
+                <div class="project-image-overlay">
+                    <img src="images/projects/rppg-glucose.jpg" alt="rPPG Glucose Monitoring">
+                </div>
+                <div class="project-card-content">
+                    <h3>rPPG-Based Glucose Estimation</h3>
+                    <p class="project-brief">Webcam-based noninvasive monitoring</p>
+                    <div class="project-year">2025</div>
+                </div>
+                <div class="project-hover-overlay">
+                    <span class="view-project">View Details →</span>
+                </div>
+            </div>
+
+            <!-- Project Card 2 -->
+            <div class="project-card" onclick="openProjectModal('modulation')">
+                <div class="project-image-overlay">
+                    <img src="images/projects/modulation-cnn.jpg" alt="RF Modulation Classification">
+                </div>
+                <div class="project-card-content">
+                    <h3>Real-Time Modulation Classification</h3>
+                    <p class="project-brief">CNN-powered wireless signal analyzer</p>
+                    <div class="project-year">2025</div>
+                </div>
+                <div class="project-hover-overlay">
+                    <span class="view-project">View Details →</span>
+                </div>
+            </div>
+
+            <!-- Project Card 3 -->
+            <div class="project-card" onclick="openProjectModal('rfid')">
+                <div class="project-image-overlay">
+                    <img src="images/projects/rfid-cdma.jpg" alt="CDMA RFID System">
+                </div>
+                <div class="project-card-content">
+                    <h3>CDMA-Enhanced RFID Detection</h3>
+                    <p class="project-brief">Collision mitigation & accuracy improvement</p>
+                    <div class="project-year">2024</div>
+                </div>
+                <div class="project-hover-overlay">
+                    <span class="view-project">View Details →</span>
+                </div>
+            </div>
+
+            
+        </div>
+
+        <!-- Modal for Project Details -->
+        <div id="projectModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeProjectModal()">&times;</span>
+                <div id="projectModalContent">
+                    <!-- Content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="page-navigation">
+            <a href="portfolio-hub.html" class="nav-btn secondary">Back to Portfolio</a>
+            <a href="experience.html" class="nav-btn primary">View Experience</a>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Navigation Toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                navToggle.classList.remove('active');
+            });
+        });
+
+        // Project Modal Scripts - Portfolio-Tailored Content
+        const projects = {
+            rppg: {
+                title: "rPPG-Based Glucose Estimation",
+                year: "2025",
+                category: "Biomedical Engineering & Computer Vision",
+                points: [
+                    "Developed an innovative noninvasive glucose monitoring system using webcam-based remote photoplethysmography (rPPG) signal extraction",
+                    "Implemented advanced signal processing pipeline combining POS (Plane-Orthogonal-to-Skin) algorithm with Independent Component Analysis for robust PPG signal isolation",
+                    "Applied sophisticated filtering techniques and RandomForest regression to achieve 89% accuracy in glucose level estimation from normalized physiological data"
+                ],
+                skills: "Python, TensorFlow, OpenCV, rPPG Signal Processing, Computer Vision, Machine Learning, Biomedical Signal Analysis"
+            },
+            modulation: {
+                title: "Real-Time Modulation Classification",
+                year: "2025", 
+                category: "Edge AI & Wireless Communications",
+                points: [
+                    "Prototyped and deployed a lightweight CNN on ESP32 for real-time classification of QPSK and 16-QAM modulation schemes in wireless communications",
+                    "Achieved 92% classification accuracy with sub-10ms inference latency, demonstrating efficient edge computing capabilities for signal processing applications",
+                    "Integrated LED-based visual feedback system to create a compact embedded wireless signal analyzer capable of processing over 1,000 inferences per second"
+                ],
+                skills: "TensorFlow Lite, ESP32, Deep Learning, Wireless Communication, Edge AI, Real-time Processing, Embedded Machine Learning"
+            },
+            rfid: {
+                title: "CDMA-Enhanced RFID Detection",
+                year: "2024",
+                category: "RF Systems & Digital Signal Processing", 
+                points: [
+                    "Designed and simulated a CDMA-based RFID communication system in MATLAB to address reader collision challenges in multi-tag environments",
+                    "Successfully reduced collision rates by 25% compared to traditional sequential polling methods, significantly improving system throughput",
+                    "Enhanced tag recognition accuracy from 68% to 96% in challenging noisy environments with signal-to-noise ratios below 10 dB"
+                ],
+                skills: "MATLAB, CDMA, Digital Signal Processing, RFID Technology, RF System Design, Collision Mitigation, Performance Optimization"
+            },
+            
+        };
+
+        function openProjectModal(projectKey) {
+            const proj = projects[projectKey];
+            const pointsList = proj.points.map(point => `<li>${point}</li>`).join('');
+            
+            document.getElementById('projectModalContent').innerHTML = `
+                <h2>${proj.title}</h2>
+                <div class="project-meta">
+                    <span class="project-year-badge">${proj.year}</span>
+                    <span class="project-category">${proj.category}</span>
+                </div>
+                <div class="modal-description">
+                    <ul>${pointsList}</ul>
+                </div>
+                <div class="modal-skills">
+                    <h4>Technologies Used:</h4>
+                    <p class="skills-text">${proj.skills}</p>
+                </div>
+            `;
+            document.getElementById('projectModal').style.display = 'block';
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('projectModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

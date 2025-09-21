@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me | Aparna Balasubramanian</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Aparna</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="portfolio-hub.html">Portfolio</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="contact-page-simple page-with-nav">
+        <div class="contact-hero-simple">
+            <h1>Let's Connect</h1>
+            <p>Ready to collaborate on innovative embedded systems projects? I'd love to hear from you.</p>
+        </div>
+
+        <div class="contact-content-simple">
+            <!-- Contact Methods -->
+            <div class="contact-methods-simple">
+                <div class="contact-item-simple">
+                    <div class="contact-icon-simple">📧</div>
+                    <div>
+                        <h3>Email</h3>
+                        <p>aparnabalasubramanian01@gmail.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item-simple">
+                    <div class="contact-icon-simple">📱</div>
+                    <div>
+                        <h3>Phone</h3>
+                        <p>+91 90429 91798</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item-simple">
+                    <div class="contact-icon-simple">💼</div>
+                    <div>
+                        <h3>LinkedIn</h3>
+                        <p>linkedin.com/in/aparnabalasubramanian</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item-simple">
+                    <div class="contact-icon-simple">💻</div>
+                    <div>
+                        <h3>GitHub</h3>
+                        <p>github.com/aparna-balasubramanian-12</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simple Message Form -->
+            <div class="message-form-simple">
+                <h2>Send a Message</h2>
+                <form>
+                    <div class="form-row">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <input type="text" placeholder="Subject">
+                    <textarea rows="4" placeholder="Tell me about your project or opportunity..." required></textarea>
+                    <button type="submit" class="send-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+        <!-- Removed Resume Section -->
+    </div>
+
+    <script>
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                navToggle.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

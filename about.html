@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Aparna Balasubramanian</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Aparna</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="portfolio-hub.html">Portfolio</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="about-page page-with-nav">
+        <div class="about-container">
+            <!-- Left Column: Photo Only -->
+            <div class="about-left">
+                <div class="about-image">
+                    <img src="images/profile/aparna-photo.jpg" alt="Aparna Balasubramanian">
+                </div>
+            </div>
+            
+            <!-- Right Column: About Me + Buttons -->
+            <div class="about-right">
+                <h1>About Me</h1>
+                
+                <p>Electronics & Communication Engineering student at VIT, specializing in embedded systems with a focus on Edge AI and IoT applications. Internships across automotive, defense, and IoT domains have provided hands-on experience developing intelligent embedded solutions for real-world applications.</p>
+                
+                <p>Passionate about the convergence of embedded systems and artificial intelligence—building intelligent hardware solutions that solve real-world problems while maintaining efficiency and reliability. Currently seeking opportunities to apply embedded systems expertise while expanding capabilities in Edge AI and IoT domains.</p>
+                
+                <div class="action-buttons">
+                    <a href="Resume - Aparna Balasubramanian.pdf" class="download-btn" download>📄 Download Resume</a>
+                    <a href="portfolio-hub.html" class="next-btn">Explore My Work</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Navigation Toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                navToggle.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

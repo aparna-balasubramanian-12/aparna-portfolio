@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Experience | Aparna Balasubramanian</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Aparna</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="portfolio-hub.html" class="active">Portfolio</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="experience-page page-with-nav">
+        <div class="page-header">
+            <h1>Work Experience</h1>
+            <p>Professional journey through internships and technical roles</p>
+        </div>
+
+        <!-- Compact Timeline with Clickable Cards -->
+        <div class="experience-timeline">
+            <div class="timeline-line-compact"></div>
+            
+            <!-- FORVIA Card -->
+            <div class="experience-card-compact" onclick="openExperienceModal('forvia')">
+                <div class="experience-marker"></div>
+                <div class="company-logo-compact">
+                    <img src="images/experience/forvia-logo.jpg" alt="FORVIA Logo">
+                </div>
+                <div class="experience-info">
+                    <h3>Automotive Embedded Intern</h3>
+                    <h4>FORVIA (HELLA India)</h4>
+                    <span class="date-compact">May 2025 – Jun 2025</span>
+                </div>
+                <div class="click-indicator">→</div>
+            </div>
+
+            <!-- ERNET Card -->
+            <div class="experience-card-compact" onclick="openExperienceModal('ernet')">
+                <div class="experience-marker"></div>
+                <div class="company-logo-compact">
+                    <img src="images/experience/ernet-logo.jpg" alt="ERNET Logo">
+                </div>
+                <div class="experience-info">
+                    <h3>Embedded IoT Firmware Intern</h3>
+                    <h4>Education & Research Network (ERNET)</h4>
+                    <span class="date-compact">Dec 2024</span>
+                </div>
+                <div class="click-indicator">→</div>
+            </div>
+
+            <!-- DRDO Card -->
+            <div class="experience-card-compact" onclick="openExperienceModal('drdo')">
+                <div class="experience-marker"></div>
+                <div class="company-logo-compact">
+                    <img src="images/experience/drdo-logo.jpg" alt="DRDO Logo">
+                </div>
+                <div class="experience-info">
+                    <h3>Embedded R&D Intern – Defense Systems</h3>
+                    <h4>Combat Vehicle Research & Development Establishment (DRDO)</h4>
+                    <span class="date-compact">Jun 2024 – Jul 2024</span>
+                </div>
+                <div class="click-indicator">→</div>
+            </div>
+
+            <!-- ElectroBotics Card -->
+            <div class="experience-card-compact" onclick="openExperienceModal('electrobotics')">
+                <div class="experience-marker"></div>
+                <div class="company-logo-compact">
+                    <img src="images/experience/electrobotics-logo.jpg" alt="ElectroBotics Logo">
+                </div>
+                <div class="experience-info">
+                    <h3>Embedded Robotics Intern</h3>
+                    <h4>ElectroBotics</h4>
+                    <span class="date-compact">Nov 2022 – Jun 2023</span>
+                </div>
+                <div class="click-indicator">→</div>
+            </div>
+        </div>
+
+        <!-- Modal for Experience Details -->
+        <div id="experienceModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <div id="modalContent">
+                    <!-- Content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="page-navigation">
+            <a href="portfolio-hub.html" class="nav-btn secondary">Back to Portfolio</a>
+            <a href="skills.html" class="nav-btn primary">View Accomplishments</a>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Navigation Toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                navToggle.classList.remove('active');
+            });
+        });
+
+        // Experience Modal Scripts - Updated with Better Formatting
+        const experiences = {
+            forvia: {
+                title: "Automotive Embedded Intern",
+                company: "FORVIA (HELLA India Automotive Pvt Ltd)",
+                date: "May 2025 – Jun 2025",
+                points: [
+                    "Engineered automotive power circuits using KiCad and LTspice, bringing designs from concept through validation with hands-on PCB soldering and testing",
+                    "Automated internal workflows using Microsoft Power Automate, significantly reducing manual work and improving operational efficiency",
+                    "Gained specialized expertise in LED binning and embedded Quality Assurance workflows for automotive lighting systems"
+                ],
+                skills: "KiCad, LTspice, Power Automate, PCB Design, LED Binning, Automotive QA"
+            },
+            ernet: {
+                title: "Embedded IoT Firmware Intern",
+                company: "Education & Research Network (ERNET)",
+                date: "Dec 2024",
+                points: [
+                    "Developed comprehensive Raspberry Pi firmware solutions integrating multiple sensors (DHT11, BMP180, OLED displays) for real-time environmental monitoring",
+                    "Implemented advanced sensor calibration techniques to significantly improve measurement accuracy",
+                    "Focused on practical IoT deployment challenges and robust data processing algorithms for reliable system performance"
+                ],
+                skills: "Raspberry Pi, DHT11, BMP180, OLED, Sensor Calibration, IoT Firmware, Python"
+            },
+            drdo: {
+                title: "Embedded R&D Intern – Defense Systems",
+                company: "Combat Vehicle Research & Development Establishment (DRDO)",
+                date: "Jun 2024 – Jul 2024",
+                points: [
+                    "Implemented sophisticated CAN-enabled joystick control systems on TMS320F28335 DSP platform for real-time defense turret control",
+                    "Focused on precision ADC calibration for accurate azimuth and elevation control with comprehensive system validation",
+                    "Co-authored research contributing to an IEEE Access paper on advanced defense vehicle joystick interfaces (currently under peer review)"
+                ],
+                skills: "TMS320 DSP, CAN Bus, Real-time Control, ADC Calibration, IGCDU, CANalyzer, Defense Systems"
+            },
+            electrobotics: {
+                title: "Embedded Robotics Intern",
+                company: "ElectroBotics",
+                date: "Nov 2022 – Jun 2023",
+                points: [
+                    "Engineered intelligent voice-controlled robotics systems using Arduino platforms with advanced speech recognition capabilities",
+                    "Developed innovative gesture control interfaces and autonomous navigation algorithms",
+                    "Gained comprehensive experience in embedded robotics, human-machine interaction, and intelligent control system design"
+                ],
+                skills: "Arduino, Speech Recognition, Autonomous Navigation, Gesture Control, Sensor Integration, Human-Machine Interface"
+            }
+        };
+
+        function openExperienceModal(experienceKey) {
+            const exp = experiences[experienceKey];
+            const pointsList = exp.points.map(point => `<li>${point}</li>`).join('');
+            
+            document.getElementById('modalContent').innerHTML = `
+                <h2>${exp.title}</h2>
+                <h3>${exp.company}</h3>
+                <p class="modal-date">${exp.date}</p>
+                <div class="modal-description">
+                    <ul>${pointsList}</ul>
+                </div>
+                <div class="modal-skills">
+                    <h4>Technologies Used:</h4>
+                    <p class="skills-text">${exp.skills}</p>
+                </div>
+            `;
+            document.getElementById('experienceModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('experienceModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('experienceModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
