@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+    <style>
+.skills-section,
+.achievements-section {
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.2), rgba(80, 200, 255, 0.2)) !important;
+    border: 2px solid rgba(255,255,255,0.3) !important;
+}
+</style>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Expertise & Achievements | Aparna Balasubramanian</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Add Navigation Header -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Aparna</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="portfolio-hub.html" class="active">Portfolio</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="skills-page page-with-nav">
+        <div class="page-header">
+            <h1>Expertise & Achievements</h1>
+            <p>Technical expertise and professional accomplishments</p>
+        </div>
+        
+        <div class="skills-achievements-container">
+            <!-- Your existing skills section -->
+            <div class="skills-section">
+                <h2>Technical Skills</h2>
+                
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">C/C++</div>
+                        <div class="skill-item">Embedded C</div>
+                        <div class="skill-item">Python</div>
+                        <div class="skill-item">Verilog</div>
+                        <div class="skill-item">Assembly</div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Hardware & Tools</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">STM32</div>
+                        <div class="skill-item">TMS320 DSP</div>
+                        <div class="skill-item">ESP32</div>
+                        <div class="skill-item">Raspberry Pi</div>
+                        <div class="skill-item">Arduino</div>
+                        <div class="skill-item">KiCad</div>
+                        <div class="skill-item">LTspice</div>
+                        <div class="skill-item">MATLAB</div>
+                        <div class="skill-item">Power Automate</div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>AI/ML & IoT Technologies</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">TensorFlow</div>
+                        <div class="skill-item">TinyML</div>
+                        <div class="skill-item">OpenCV</div>
+                        <div class="skill-item">ThingsBoard</div>
+                        <div class="skill-item">Node-RED</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Your existing achievements section -->
+            <div class="achievements-section">
+                <h2>Accomplishments</h2>
+                
+                <div class="achievement-item">
+                    <div class="achievement-icon">📄</div>
+                    <div class="achievement-content">
+                        <h3>Research Publications</h3>
+                        <p>"Real-time Joystick Interface for Defense Vehicles over CAN Bus" – IEEE Xplore</p>
+                    </div>
+                </div>
+                
+                <div class="achievement-item">
+                    <div class="achievement-icon">🎓</div>
+                    <div class="achievement-content">
+                        <h3>Professional Certifications</h3>
+                        <p>ARM Cortex (STM32) Deep Dive: Mastering Embedded Systems – Coursera (Ongoing)
+        
+                        Introduction to IoT and Embedded Systems – Coursera (2024)</p>
+                    </div>
+                </div>
+                
+                <div class="achievement-item">
+                    <div class="achievement-icon">🏆</div>
+                    <div class="achievement-content">
+                        <h3>Leadership Role</h3>
+                        <p>Management Secretary, Microsoft Innovations Club, VIT</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="page-navigation">
+            <a href="portfolio-hub.html" class="nav-btn secondary">Back to Portfolio</a>
+            <a href="contact.html" class="nav-btn primary">Contact Me</a>
+        </div>
+    </div>
+
+    <script>
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                navToggle.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
